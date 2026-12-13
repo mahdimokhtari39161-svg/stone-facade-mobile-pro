@@ -1,0 +1,20 @@
+{
+  "name": "استودیوی طراحی سه‌بعدی نمای سنگی",
+  "short_name": "طراح نمای سنگی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f0ea",
+  "theme_color": "#24272b",
+  "icons": [
+    {
+      "src": "./icons/stonecity.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
