@@ -1,9 +1,9 @@
 # راهنمای ساخت نسخه اندروید
 
-این مخزن شامل پوسته‌ی Capacitor و فایل‌های وب برنامه است. برای تولید APK/AAB باید مراحل زیر روی رایانه‌ای با Node.js، Android Studio و Android SDK اجرا شوند.
+این مخزن شامل پوسته‌ی Capacitor 8 و فایل‌های وب برنامه است. برای تولید APK/AAB باید مراحل زیر روی رایانه‌ای با Node.js، Android Studio و Android SDK اجرا شوند.
 
 ## پیش‌نیازها
-- Node.js نسخه LTS
+- Node.js نسخه LTS (ترجیحاً 22 یا نسخه سازگار با Capacitor 8)
 - Android Studio و Android SDK سازگار با نسخه Capacitor
 - اتصال اینترنت برای دریافت بسته‌ها و وابستگی‌های پروژه
 
