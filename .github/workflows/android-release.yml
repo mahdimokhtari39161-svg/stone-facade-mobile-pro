@@ -39,12 +39,14 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KEYSTORE_FILE: ${{ runner.temp }}/release-keystore.jks
         run: |
+          set -e
           test -n "$KEYSTORE_BASE64"
           test -n "$KEYSTORE_PASSWORD"
           test -n "$KEY_ALIAS"
           test -n "$KEY_PASSWORD"
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release-keystore.jks"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_FILE"
           python3 - <<'PY'
           from pathlib import Path
           p = Path("android/app/build.gradle")
@@ -60,7 +62,7 @@ jobs:
                       keyPassword System.getenv("KEY_PASSWORD")
                   }
               }
-          
+
               buildTypes {""",
                   1
               )
@@ -68,8 +70,6 @@ jobs:
               s = s.replace("        release {", "        release {\n            signingConfig signingConfigs.release", 1)
           p.write_text(s)
           PY
-        env:
-          KEYSTORE_FILE: ${{ runner.temp }}/release-keystore.jks
 
       - name: Build signed APK and AAB
         working-directory: android
