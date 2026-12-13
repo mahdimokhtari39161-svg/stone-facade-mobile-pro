@@ -1,0 +1,8 @@
+{
+  "appId": "com.stonecity.facade",
+  "appName": "استودیو طراحی نمای سنگی",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
