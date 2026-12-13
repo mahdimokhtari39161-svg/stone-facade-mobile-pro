@@ -1,6 +1,6 @@
 {
   "name": "stone-facade-mobile-pro",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Android wrapper for Stone City 3D stone facade design studio",
   "scripts": {
