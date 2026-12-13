@@ -1,0 +1,20 @@
+{
+  "name": "stone-facade-mobile-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android wrapper for Stone City 3D stone facade design studio",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "android:run": "cap run android",
+    "build": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
