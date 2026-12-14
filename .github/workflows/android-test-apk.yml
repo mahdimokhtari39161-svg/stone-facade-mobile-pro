@@ -45,10 +45,10 @@ jobs:
       - name: Apply adaptive Stone City launcher icon
         run: |
           mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
-          cp android-res/drawable/. android/app/src/main/res/drawable/
-          cp android-res/mipmap/. android/app/src/main/res/mipmap/
-          cp android-res/mipmap-anydpi-v26/. android/app/src/main/res/mipmap-anydpi-v26/
-          cp android-res/values/. android/app/src/main/res/values/
+          cp -r android-res/drawable/. android/app/src/main/res/drawable/
+          cp -r android-res/mipmap/. android/app/src/main/res/mipmap/
+          cp -r android-res/mipmap-anydpi-v26/. android/app/src/main/res/mipmap-anydpi-v26/
+          cp -r android-res/values/. android/app/src/main/res/values/
           python3 - <<'PY'
           from pathlib import Path
           import re
