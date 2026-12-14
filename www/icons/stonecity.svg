@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#24313a"/>
-<path d="M92 392V154l164-82 164 82v238H92Z" fill="#b87942"/>
-<path d="M126 366V176l130-65 130 65v190H126Z" fill="#f3f0ea"/>
-<path d="M126 236h260M256 111v255M126 302h260" stroke="#9b6030" stroke-width="16" fill="none"/>
-<path d="M178 366V270h58v96m40 0V270h58v96" fill="#24313a"/>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#0b5639"/><stop offset="1" stop-color="#062c20"/></linearGradient><linearGradient id="s" x2="1" y2="1"><stop stop-color="#fff0d0"/><stop offset="1" stop-color="#b99b6d"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<rect x="14" y="14" width="484" height="484" rx="98" fill="none" stroke="#e4b54e" stroke-width="12"/>
+<path d="M58 202 256 64l198 138-14 18L256 94 72 220Z" fill="#e8b94f"/>
+<path d="M76 212 256 148l180 64v192H76Z" fill="url(#s)" stroke="#d4ae70" stroke-width="8"/>
+<path d="M76 212h360v18H76zm0 102h360v14H76z" fill="#b68e59"/>
+<path d="M108 242h66v62h-66zm115 0h66v62h-66zm115 0h66v62h-66z" fill="#123d2e" stroke="#d8ae68" stroke-width="8"/>
+<path d="M128 254h26v38h-26zm115 0h26v38h-26zm115 0h26v38h-26z" fill="#f3c86c"/>
+<path d="M218 328h76v80h-76z" fill="#173c2e" stroke="#d9b36b" stroke-width="8"/>
+<path d="M232 342h48v66h-48z" fill="#eac77e"/>
+<path d="M56 414h400v16H56z" fill="#e4b54e"/>
+<text x="256" y="472" font-size="43" font-weight="bold" text-anchor="middle" fill="#f1ca70">شهر سنگ</text>
 </svg>
