@@ -33,16 +33,20 @@ jobs:
       - name: Sync web assets
         run: npx cap sync android
 
-      - name: Apply Stone City launcher icon
+      - name: Apply adaptive Stone City launcher icon
         run: |
-          mkdir -p android/app/src/main/res/drawable
-          cp android-res/ic_launcher.xml android/app/src/main/res/drawable/ic_launcher.xml
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          cp android-res/drawable/. android/app/src/main/res/drawable/
+          cp android-res/mipmap/. android/app/src/main/res/mipmap/
+          cp android-res/mipmap-anydpi-v26/. android/app/src/main/res/mipmap-anydpi-v26/
+          cp android-res/values/. android/app/src/main/res/values/
           python3 - <<'PY'
           from pathlib import Path
+          import re
           p = Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
-          s = s.replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/ic_launcher"')
-          s = s.replace('android:roundIcon="@mipmap/ic_launcher_round"', 'android:roundIcon="@drawable/ic_launcher"')
+          s = re.sub(r'android:icon="[^"]+"', 'android:icon="@mipmap/ic_launcher"', s)
+          s = re.sub(r'android:roundIcon="[^"]+"', 'android:roundIcon="@mipmap/ic_launcher"', s)
           p.write_text(s)
           PY
 
