@@ -10,6 +10,7 @@ on:
       - 'package-lock.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-test-apk.yml'
+      - 'android-res/**'
 
 permissions:
   contents: read
