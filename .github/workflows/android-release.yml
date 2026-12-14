@@ -33,6 +33,19 @@ jobs:
       - name: Sync web assets
         run: npx cap sync android
 
+      - name: Apply Stone City launcher icon
+        run: |
+          mkdir -p android/app/src/main/res/drawable
+          cp android-res/ic_launcher.xml android/app/src/main/res/drawable/ic_launcher.xml
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          s = s.replace('android:icon="@mipmap/ic_launcher"', 'android:icon="@drawable/ic_launcher"')
+          s = s.replace('android:roundIcon="@mipmap/ic_launcher_round"', 'android:roundIcon="@drawable/ic_launcher"')
+          p.write_text(s)
+          PY
+
       - name: Configure release signing
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
