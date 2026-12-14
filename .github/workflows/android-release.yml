@@ -41,13 +41,28 @@ jobs:
           cp -r android-res/mipmap-anydpi-v26/. android/app/src/main/res/mipmap-anydpi-v26/
           cp -r android-res/values/. android/app/src/main/res/values/
           python3 - <<'PY'
+          import xml.etree.ElementTree as ET
           from pathlib import Path
-          import re
-          p = Path("android/app/src/main/AndroidManifest.xml")
-          s = p.read_text()
-          s = re.sub(r'android:icon="[^"]+"', 'android:icon="@mipmap/ic_launcher"', s)
-          s = re.sub(r'android:roundIcon="[^"]+"', 'android:roundIcon="@mipmap/ic_launcher"', s)
-          p.write_text(s)
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+          android = "{http://schemas.android.com/apk/res/android}"
+          app = root.find("application")
+          if app is None:
+              raise SystemExit("AndroidManifest.xml has no application element")
+          app.set(android + "icon", "@mipmap/ic_launcher")
+          app.set(android + "roundIcon", "@mipmap/ic_launcher")
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          required = [
+              Path("android/app/src/main/res/mipmap/ic_launcher.xml"),
+              Path("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml"),
+              Path("android/app/src/main/res/drawable/ic_launcher_foreground.xml"),
+              Path("android/app/src/main/res/values/ic_launcher_background.xml"),
+          ]
+          missing = [str(p) for p in required if not p.is_file()]
+          if missing:
+              raise SystemExit("Missing launcher resources: " + ", ".join(missing))
+          print("Launcher manifest and all icon resources verified.")
           PY
 
       - name: Configure release signing
@@ -92,6 +107,14 @@ jobs:
         working-directory: android
         run: ./gradlew assembleRelease bundleRelease
 
+      - name: Verify launcher icon in APK
+        working-directory: android
+        run: |
+          set -e
+          AAPT="$(find "$ANDROID_HOME/build-tools" -name aapt -type f | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          "$AAPT" dump badging app/build/outputs/apk/release/app-release.apk | grep -E "^application-icon|^application:.*icon="
+          echo "APK launcher icon metadata verified."
       - name: Upload signed release files
         uses: actions/upload-artifact@v4
         with:
