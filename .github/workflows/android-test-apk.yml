@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'www/**'
+      - 'android-res/**'
       - 'package.json'
       - 'package-lock.json'
       - 'capacitor.config.json'
@@ -40,6 +41,23 @@ jobs:
 
       - name: Sync web assets
         run: npx cap sync android
+
+      - name: Apply adaptive Stone City launcher icon
+        run: |
+          mkdir -p android/app/src/main/res/drawable android/app/src/main/res/mipmap android/app/src/main/res/mipmap-anydpi-v26 android/app/src/main/res/values
+          cp android-res/drawable/. android/app/src/main/res/drawable/
+          cp android-res/mipmap/. android/app/src/main/res/mipmap/
+          cp android-res/mipmap-anydpi-v26/. android/app/src/main/res/mipmap-anydpi-v26/
+          cp android-res/values/. android/app/src/main/res/values/
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          s = re.sub(r'android:icon="[^"]+"', 'android:icon="@mipmap/ic_launcher"', s)
+          s = re.sub(r'android:roundIcon="[^"]+"', 'android:roundIcon="@mipmap/ic_launcher"', s)
+          p.write_text(s)
+          PY
 
       - name: Build debug APK
         working-directory: android
