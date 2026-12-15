@@ -81,11 +81,10 @@ jobs:
           import re
           from pathlib import Path
           p = Path("android/app/build.gradle")
-          s = p.read_text()
-          s, count = re.subn(r'applicationId\\s+["\\']com\\.stonecity\\.facade["\\']', 'applicationId "com.stonecity.facade.test"', s, count=1)
-          if count != 1:
+          old = 'applicationId "com.stonecity.facade"'
+          if s.count(old) != 1:
               raise SystemExit("Could not set isolated test application ID")
-          p.write_text(s)
+          p.write_text(s.replace(old, 'applicationId "com.stonecity.facade.test"', 1))
           print("Test package ID set to com.stonecity.facade.test")
           PY
 
