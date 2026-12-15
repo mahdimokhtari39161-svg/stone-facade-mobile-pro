@@ -181,8 +181,8 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--bd
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script>window.THREE&&["OBJLoader","STLLoader","GLTFLoader"].forEach(function(n){THREE[n]||document.write('<script src="https://unpkg.com/three@0.128.0/examples/js/loaders/'+n+'.js"><\/script>')})</script>
 <script id="sfd-core-quality">
 (function(){
-  var Qs={1:1,2:2,3:3.2,4:4.5}, k='2';
-  try{k=localStorage.getItem('sfd_q_v3')||'2'}catch(e){}
+  var Qs={1:1,2:2,3:3.2,4:4.5}, mobileQuality=matchMedia('(max-width:900px)').matches||/Mobi|Android/i.test(navigator.userAgent), k=mobileQuality?'3':'2';
+  try{k=localStorage.getItem('sfd_q_v3')||k}catch(e){}
   if(!Qs[k])k='4';
   window.SFD_Q=Qs[k];
   window.SFD_TS=({1:1,2:2,3:3,4:4})[k];
@@ -976,7 +976,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape')sfdClosePanels()});
 // Performance tuning for phones/tablets with modest GPUs.
 try{
   const mobileNow=matchMedia('(max-width:900px)').matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobileNow?1.35:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobileNow?1.8:2));
   if(mobileNow && sunL && sunL.shadow && sunL.shadow.mapSize){sunL.shadow.mapSize.set(1024,1024);sunL.shadow.needsUpdate=true;}
 }catch(e){console.warn('Performance profile unchanged',e)}
 
@@ -1797,10 +1797,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){try{
 const mob=matchMedia('(max-width:900px)').matches||/Mobi|Android/i.test(navigator.userAgent);
 const LV={'1':{n:'سریع و روان',q:1,ts:1,pr:1.0,sh:1024},'2':{n:'متعادل (پیشنهادی)',q:2,ts:2,pr:1.25,sh:1536},'3':{n:'کیفیت بالا',q:3.2,ts:3,pr:1.6,sh:2048},'4':{n:'جزئیات استودیویی',q:4.5,ts:4,pr:1.8,sh:2048}};function apply(k){const L=LV[k],an=renderer.capabilities.getMaxAnisotropy();window.SFD_AN=an;window.SFD_Q=L.q;window.SFD_TS=L.ts;window.SFD_MAX_TRIANGLES=({'1':100000,'2':160000,'3':230000,'4':300000})[k];
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.25:1.65,L.pr));const p=cv.parentNode;renderer.setSize(p.clientWidth,p.clientHeight,false);
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.8:1.85,L.pr));const p=cv.parentNode;renderer.setSize(p.clientWidth,p.clientHeight,false);
  sunL.shadow.mapSize.set(L.sh,L.sh);sunL.shadow.normalBias=.03;if(renderer.shadowMap){renderer.shadowMap.needsUpdate=true}if(sunL.shadow.map){sunL.shadow.map.dispose();sunL.shadow.map=null}
  stones.forEach(s=>{if(s.tex){s.tex.anisotropy=an;s.tex.needsUpdate=true}})}
-let k0='2';try{k0=localStorage.getItem('sfd_q_v3')||'2'}catch(e){}if(!LV[k0])k0='2';apply(k0);
+let k0=mob?'3':'2';try{k0=localStorage.getItem('sfd_q_v3')||k0}catch(e){}if(!LV[k0])k0='2';apply(k0);
 const sel=document.createElement('select');sel.id='sfdQuality';sel.title='کیفیت نمایش و جزئیات هندسی';
 sel.innerHTML=Object.keys(LV).map(k=>`<option value="${k}">⚙️ کیفیت: ${LV[k].n}</option>`).join('');sel.value=k0;
 sel.onchange=()=>{const k=sel.value,L=LV[k];try{localStorage.setItem('sfd_q_v3',k)}catch(e){}apply(k);
@@ -2292,10 +2292,10 @@ window.SFD_ABBASABAD_WHITE_TEXTURE='procedural-pure-white-subtle-wave-v26';
     const qualitySelect=document.getElementById('sfdQuality');
     let quality=(qualitySelect&&qualitySelect.value)||'2';
     const profile={
-      '1':{desktop:1.0,mobile:.9},
-      '2':{desktop:1.25,mobile:1.05},
-      '3':{desktop:1.55,mobile:1.2},
-      '4':{desktop:1.75,mobile:1.25}
+      '1':{desktop:1.0,mobile:1.0},
+      '2':{desktop:1.25,mobile:1.25},
+      '3':{desktop:1.55,mobile:1.6},
+      '4':{desktop:1.75,mobile:1.8}
     };
     let interacting=false,restoreTimer=0,lastFrame=0,lastRatio=renderer.getPixelRatio();
     let pointers=new Map(),pinchDistance=0,pinchMid=null,moved=0,activeGesture=false;
@@ -2313,7 +2313,7 @@ window.SFD_ABBASABAD_WHITE_TEXTURE='procedural-pure-white-subtle-wave-v26';
     function idleRatio(){const p=profile[quality]||profile['2'];return Math.min(devicePixelRatio||1,mobile?p.mobile:p.desktop);}
     function beginInteraction(){
       interacting=true;clearTimeout(restoreTimer);
-      resizeAtRatio(Math.min(idleRatio(),mobile?.78:1.0));
+      resizeAtRatio(Math.min(idleRatio(),1.0));
     }
     function scheduleRestore(){
       clearTimeout(restoreTimer);
@@ -4115,7 +4115,11 @@ function renderViewPanel(){
     <div class="sfdm-control-row"><label for="sfdmTime">زمان روز</label><select id="sfdmTime"><option value="8">صبح</option><option value="13">ظهر</option><option value="17.5">غروب</option><option value="22">شب</option></select></div>
     <div class="sfdm-control-row sfdm-range"><label for="sfdmSun">شدت نور خورشید</label><input id="sfdmSun" type="range" min=".2" max="2" step=".1" value="${Number($id('sun')?.value||1)}"></div>
     <div class="sfdm-action-row"><button type="button" data-mobile-action="random">🎲 طراحی شانسی</button><button type="button" data-mobile-action="garden">🌳 باغ و درخت</button><button type="button" data-mobile-action="auto">⟳ چرخش خودکار</button><button type="button" data-mobile-action="tour">🎬 تور سینمایی</button></div>
+    <h4 class="sfdm-group-title">کیفیت تصویر سه‌بعدی</h4>
+    <div class="sfdm-control-row"><label for="sfdmQuality">وضوح تصویر</label><select id="sfdmQuality"><option value="1">سریع و روان</option><option value="2">متعادل</option><option value="3">کیفیت بالا</option><option value="4">جزئیات استودیویی</option></select></div>
   `;
+  const qualityControl=$id('sfdmQuality'),qualitySource=$id('sfdQuality');
+  if(qualityControl&&qualitySource)qualityControl.value=qualitySource.value;
 }
 
 function renderMorePanel(){
@@ -4220,6 +4224,7 @@ function bindPanelEvents(){
   sheetBody.addEventListener('change',event=>{
     if(event.target.id==='sfdmSeason')SEAS(event.target.value);
     if(event.target.id==='sfdmTime')TM(event.target.value);
+    if(event.target.id==='sfdmQuality'){const source=$id('sfdQuality');if(source){source.value=event.target.value;source.dispatchEvent(new Event('change'));}}
   });
 }
 
